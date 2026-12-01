@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS ctms;
+USE ctms;
+CREATE TABLE IF NOT EXISTS users(
+ id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL,
+ email VARCHAR(120) UNIQUE NOT NULL, password VARCHAR(255) NOT NULL,
+ phone VARCHAR(20), role VARCHAR(20) DEFAULT 'USER'
+);
+CREATE TABLE IF NOT EXISTS teams(
+ id INT AUTO_INCREMENT PRIMARY KEY, team_name VARCHAR(100) NOT NULL,
+ city VARCHAR(100), coach VARCHAR(100), captain VARCHAR(100)
+);
+CREATE TABLE IF NOT EXISTS players(
+ id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL,
+ age INT, role VARCHAR(40), batting_style VARCHAR(40), bowling_style VARCHAR(60),
+ team_id INT, email VARCHAR(120), phone VARCHAR(20),
+ FOREIGN KEY(team_id) REFERENCES teams(id) ON DELETE SET NULL
+);
+CREATE TABLE IF NOT EXISTS tournaments(
+ id INT AUTO_INCREMENT PRIMARY KEY, tournament_name VARCHAR(120) NOT NULL,
+ venue VARCHAR(120), start_date DATE, end_date DATE, format VARCHAR(30), status VARCHAR(30)
+);
+CREATE TABLE IF NOT EXISTS matches(
+ id INT AUTO_INCREMENT PRIMARY KEY, tournament_id INT,
+ team_one INT, team_two INT, match_date DATE, venue VARCHAR(120),
+ result VARCHAR(255), status VARCHAR(30) DEFAULT 'Scheduled',
+ FOREIGN KEY(tournament_id) REFERENCES tournaments(id) ON DELETE SET NULL,
+ FOREIGN KEY(team_one) REFERENCES teams(id) ON DELETE SET NULL,
+ FOREIGN KEY(team_two) REFERENCES teams(id) ON DELETE SET NULL
+);
+INSERT IGNORE INTO users(name,email,password,role) VALUES('Administrator','admin@ctms.com','admin123','ADMIN');
